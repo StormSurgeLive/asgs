@@ -93,7 +93,7 @@ if [[ $GRIDNAME == "PRVI26" ]]; then
         wetDryControl["write_wetDryControlNamelist"]="yes"  # yes|no
         wetDryControl["write_StatPartWetFix"]="yes"
         # troubleshooting support
-        nfover["NFOVER"]=0
+        nfover["NFOVER"]=1
         nfover["WarnElev"]=10.0
         nfover["iWarnElevDump"]=1
         nfover["WarnElevDumpLimit"]=10

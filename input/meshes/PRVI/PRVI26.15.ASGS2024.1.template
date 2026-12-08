@@ -15,7 +15,7 @@
  1           ! %NCOR-Line%
  1           ! %NTIP-Line%
  %NWS%       ! %NWS-Line%
- 7           ! %NRAMP-Line%
+ 8           ! %NRAMP-Line%
  9.81        ! %G-Line%
  -3          ! %TAU0-Line%
  %DT%        ! %DTDP-Line%
@@ -2424,7 +2424,7 @@ K2
 0.0 0.0 0 0.0        ! %THAS-Line%
 0 0 0 0              ! %NHASE-Line%
 %NHSTAR%  %NHSINC%   ! %NHSTAR-Line%
-%ITITER% 0 1.0E-7 25 ! %ITITER-Line%
+%ITITER% 0 1.0E-9 50 ! %ITITER-Line%
 %NCPROJ%%NCPROJ-Line%
 %NCINST%%NCINST-Line%
 %NCSOUR%%NCSOUR-Line%
