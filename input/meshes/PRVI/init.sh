@@ -47,7 +47,7 @@ if [[ $GRIDNAME == "PRVI26" ]]; then
         NODALATTRIBUTESURL=${NODALATTRIBUTESURL:-"scp://lsu_tds//data/archive/nodal-attributes"}
         LOADTIDEURL=${LOADTIDEURL:-"scp://lsu_tds//data/archive/tides"}
         # numerics/physics (fort.15)
-        TIMESTEPSIZE=0.5                      # DTDP in seconds
+        TIMESTEPSIZE=1.0                      # DTDP in seconds
         advection="on"                        # on|off for advection (NOLICA=1|0/NOLICAT=1|0)
         solver_time_integration="implicit"    # implicit|explicit|full-gravity-wave-implicit
         time_weighting_coefficients="0.35 0.30 0.35" # A00 B00 C00 in fort.15
