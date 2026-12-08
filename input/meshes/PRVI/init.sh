@@ -39,13 +39,12 @@ if [[ $GRIDNAME == "PRVI26" ]]; then
     nodes=1139081
     elements=2242442
     GRIDFILE=PRVI26_fort.14  # mesh (fort.14) file
-    CONTROLTEMPLATE=PRVI26_fort.15.template  # designed for 2s timestep (any adcirc version)
+    CONTROLTEMPLATE=PRVI26.15.ASGS2024.1.template
     NAFILE=PRVI26_fort.13.template
     case $parameterPackage in
     "2026.1"|"default")
-        MESHURL=${MESHURL:-"scp://lsu_tds//data/archive/meshes"}
-        NODALATTRIBUTESURL=${NODALATTRIBUTESURL:-"scp://lsu_tds//data/archive/nodal-attributes"}
-        LOADTIDEURL=${LOADTIDEURL:-"scp://lsu_tds//data/archive/tides"}
+        MESHURL="scp://lsu_tds//data/archive/meshes/PRVI26"
+        NODALATTRIBUTESURL="scp://lsu_tds//data/archive/nodal-attributes/PRVI26"
         # numerics/physics (fort.15)
         TIMESTEPSIZE=1.0                      # DTDP in seconds
         advection="on"                        # on|off for advection (NOLICA=1|0/NOLICAT=1|0)
