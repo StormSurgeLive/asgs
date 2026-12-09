@@ -30,9 +30,11 @@ if [[ $GRIDNAME == "PRVI" || $GRIDNAME == "PRVI15" ]]; then
     NAFILE=PRVI15_fort.13
     CONTROLTEMPLATE=PRVI15_fort.15.template  # designed for 2s timestep (any adcirc version)
     h0=0.05
-    ELEVSTATIONS=prhsofs_stations_20180907.txt
+    ELEVSTATIONS=hsofs_stations_20180907.txt
     VELSTATIONS=$ELEVSTATIONS
     METSTATIONS=$ELEVSTATIONS
+    # interaction between mesh and models:
+    SWANDT=600                 # swan timestep / coupling interval (seconds)
 fi
 if [[ $GRIDNAME == "PRVI26" ]]; then
     STDMESHNAME=PRVI26
@@ -77,7 +79,7 @@ if [[ $GRIDNAME == "PRVI26" ]]; then
         nodal_attribute_default_values["elemental_slope_limiter"]="0.02"
         nodal_attribute_default_values["primitive_weighting_in_continuity_equation"]="0.03"
         nodal_attribute_default_values["advection_state"]="-55555.0"
-        metControl["DragLawString"]="Powell" # "garratt" or "powell"
+        metControl["DragLawString"]="Garratt" # "Garratt" or "Powell" (was Powell in the original PRVI26 fort.15)
         metControl["WindDragLimit"]="0.0035"  # max wind drag coefficient, unitless
         metControl["rhoAir"]="1.15"           # kg/m^3, not often modified
         metControl["invertedBarometerOnElevationBoundary"]="yes" # yes|no to include inverse barometer effect on boundary
@@ -92,6 +94,8 @@ if [[ $GRIDNAME == "PRVI26" ]]; then
         wetDryControl["StatPartWetFix"]="on" # on|off to use nearby node in elements with less than 3 wet nodes
         wetDryControl["write_wetDryControlNamelist"]="yes"  # yes|no
         wetDryControl["write_StatPartWetFix"]="yes"
+        # interaction between mesh and models:
+        SWANDT=1200                 # swan timestep / coupling interval (seconds)
         # troubleshooting support
         nfover["NFOVER"]=1
         nfover["WarnElev"]=10.0
@@ -105,15 +109,15 @@ if [[ $GRIDNAME == "PRVI26" ]]; then
         nfover["write_WarnElevDumpLimit"]="yes"
         nfover["write_ErrorElev"]="yes"
         # metadata
-        netcdf_metadata["NCPROJ"]="CARICOOS tidal cold-start / Maria hot-start"        # project title
-        netcdf_metadata["NCINST"]="LSU"                                                # institution
-        netcdf_metadata["NCSOUR"]="ADCIRC v56.2.1 official pinned source"              # source (model, instrument type)
-        netcdf_metadata["NCHIST"]="Maria 2017 parametric wind screening"               # history (audit trail of processing operations)
-        netcdf_metadata["NCREF"]="Original Caricoos_Final_1 mesh and nodal attributes" # reference (publications, URLs)
-        netcdf_metadata["NCCOM"]="UTC; astronomical tides; datum review required"      # comments
-        netcdf_metadata["NCHOST"]="LONI Queen Bee 3"                                   # host
-        netcdf_metadata["NCCONV"]="CF"                                                 # conventions
-        netcdf_metadata["NCCONT"]="Zaid"                                               # contact information
+        netcdf_metadata["NCPROJ"]="CARICOOS Puerto Rico / Virgin Islands"  # project title
+        netcdf_metadata["NCINST"]="Louisiana State University"             # institution
+        netcdf_metadata["NCSOUR"]="ADCIRC Surge Guidance System (ASGS)"    # source (model, instrument type)
+        netcdf_metadata["NCHIST"]="NCHIST"       # history (audit trail of processing operations)
+        netcdf_metadata["NCREF"]="NOAA CARICOOS" # reference (publications, URLs)
+        netcdf_metadata["NCCOM"]="mesh developed by University of Georgia and Sato Oceanographic Services Ltd."      # comments
+        netcdf_metadata["NCHOST"]="CERA LSU"                 # host
+        netcdf_metadata["NCCONV"]="UTC, CF"                  # conventions
+        netcdf_metadata["NCCONT"]="info@coastalrisk.live"    # contact information
         # strongly suggest NCDATE be hardcoded to "%CSYEAR%-%CSMONTH%-%CSDAY% %CSHOUR%:00:00"
         # in the control file (fort.15) template
         netcdf_metadata["NCDATE"]="2010-05-01 00:00:00 UTC"   # cold start date and time (with time zone)
@@ -124,8 +128,6 @@ if [[ $GRIDNAME == "PRVI26" ]]; then
     esac
 fi
 MESHPROPERTIES=${GRIDFILE}.properties
-# interaction between mesh and models:
-SWANDT=1200                 # swan timestep / coupling interval (seconds)
 # intersection between mesh, models, hpc platform, and number of compute cores:
 HINDCASTWALLTIME="24:00:00" # hindcast wall clock time
 ADCPREPWALLTIME="02:00:00"  # adcprep wall clock time, including partmesh
