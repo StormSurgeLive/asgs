@@ -56,7 +56,7 @@ if [[ $GRIDNAME == "PRVI26" ]]; then
         eddy_viscosity_coefficient="5.0"      # ESL
         bottom_friction_limit=0.0025          # min when using Manning's n (CF/FFACTOR)
         h0=0.1                                # min depth (m) to be considered wet
-        velmin=0.01
+        velmin=0.1
         nodal_attribute_activate=( sea_surface_height_above_geoid )
         nodal_attribute_activate+=( mannings_n_at_sea_floor )
         nodal_attribute_activate+=( surface_directional_effective_roughness_length )
