@@ -135,8 +135,8 @@ case $GRIDNAME in
    "OPENWATERv1e")
       INPUTDIR=$SCRIPTDIR/input/meshes/OPENWATER
       ;;
-   "PRVI15")
-      INPUTDIR=$SCRIPTDIR/input/meshes/PRVI15
+   "PRVI15"|"PRVI26")
+      INPUTDIR=$SCRIPTDIR/input/meshes/PRVI
       ;;
    *)
       LOCAL_MESH_DEFAULTS="${ASGS_LOCAL_DIR}/config/mesh_defaults.sh"
