@@ -15,7 +15,7 @@
  1           ! %NCOR-Line%
  1           ! %NTIP-Line%
  %NWS%       ! %NWS-Line%
- 7           ! %NRAMP-Line%
+ 1           ! %NRAMP-Line%
  9.81        ! %G-Line%
  -3          ! %TAU0-Line%
  %DT%        ! %DTDP-Line%
@@ -23,7 +23,7 @@
  0.00        ! %REFTIM-Line%
  %WTIMINC%   ! %WTIMINC-Line%
  %RNDAY%     ! %RNDAY-Line%
- 7.0 7.0 0.0 7.0 7.0 7.0 0.5 0.5 30 ! %DRAMP-Line%
+ 5.0         ! %DRAMP-Line%
  %A00B00C00% ! %A00B00C00-Line%
  %H0% 12 12 %VELMIN%  ! %H0-Line%
  -65.6885 18.2537     ! %SLAM0-Line%
